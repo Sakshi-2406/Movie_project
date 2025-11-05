@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Movie</title>
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent-2: #06b6d4;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 12px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(800px 400px at 10% 10%, rgba(124, 58, 237, 0.08), transparent),
+        var(--bg);
+      color: #e6eef8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 24px;
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 500px;
+      background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(2, 6, 23, 0.6);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e6eef8;
+      font-size: 14px;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+      min-height: 80px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .back:hover {
+      color: #cbd5e1;
+    }
+
+    /* ⭐ Interactive Rating Stars */
+    .rating {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .rating input {
+      display: none;
+    }
+
+    .rating label {
+      font-size: 28px;
+      color: #555;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .rating label:hover,
+    .rating label:hover ~ label {
+      color: #facc15;
+    }
+
+    .rating input:checked ~ label {
+      color: #facc15;
+    }
+
+    .rating input:focus + label {
+      outline: 2px solid #7c3aed;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-card">
+    <h2>🎬 Add New Movie</h2>
+    <form action="/addMovie" method="post">
+      <div class="field">
+        <label for="name">Movie Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter movie name" required />
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Enter short description" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="imageLink">Image Link</label>
+        <input type="url" id="imageLink" name="imageLink" placeholder="Paste image URL" required />
+      </div>
+
+      <div class="field">
+        <label for="trailerLink">Trailer Link</label>
+        <input type="url" id="trailerLink" name="trailerLink" placeholder="Paste trailer URL (YouTube etc.)" />
+      </div>
+
+      <div class="field">
+        <label for="genre">Genre</label>
+        <input type="text" id="genre" name="genre" placeholder="e.g. Action, Drama, Comedy" required />
+      </div>
+
+      <div class="field">
+        <label>Rating</label>
+        <div class="rating">
+          <input type="radio" id="star5" name="rating" value="5" required />
+          <label for="star5">★</label>
+          <input type="radio" id="star4" name="rating" value="4" />
+          <label for="star4">★</label>
+          <input type="radio" id="star3" name="rating" value="3" />
+          <label for="star3">★</label>
+          <input type="radio" id="star2" name="rating" value="2" />
+          <label for="star2">★</label>
+          <input type="radio" id="star1" name="rating" value="1" />
+          <label for="star1">★</label>
+        </div>
+      </div>
+
+      <button class="btn" type="submit">Save Movie</button>
+      <a href="/" class="back">← Back to Dashboard</a>
+    </form>
+  </div>
+</body>
+</html>
